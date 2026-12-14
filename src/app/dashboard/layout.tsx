@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import {
+  Bookmark,
   BookOpen,
   CreditCard,
   FileText,
@@ -57,6 +58,11 @@ export default function DashboardLayout({
       href: "/dashboard/student/my-applications",
       label: "My Applications",
       icon: FileText,
+    },
+    {
+      href: "/dashboard/student/saved-tuitions",
+      label: "Saved Tuitions",
+      icon: Bookmark,
     },
   ];
 
