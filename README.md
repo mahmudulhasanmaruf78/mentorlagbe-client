@@ -4,7 +4,8 @@
 MentorLagbe is a full-stack role-based tuition management platform connecting Students and Tutors, with Admin moderation and Stripe Pro subscriptions.
 
 ## Live URL
-- Production Live Link: `<Add your deployed Vercel URL here>`
+- Production Live Link: https://mentorlagbe-client-sigma-liart.vercel.app
+- Backend API Link: https://mentorlagbe-server-orpin.vercel.app
 
 ## Admin Credentials (for testing)
 - Email: `<Add your seeded admin email>`
