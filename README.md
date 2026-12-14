@@ -8,8 +8,12 @@ MentorLagbe is a full-stack role-based tuition management platform connecting St
 - Backend API Link: https://mentorlagbe-server-orpin.vercel.app
 
 ## Admin Credentials (for testing)
-- Email: `<Add your seeded admin email>`
-- Password: `<Add your seeded admin password>`
+- Email: `admin@mentorlagbe.com`
+- Password: `Admin@1234`
+
+## Tutor Credentials (for quick testing)
+- Email: `tutor@mentorlagbe.com`
+- Password: `Tutor@1234`
 
 ## Key Features
 - Role-based authentication (`Student`, `Tutor`, `Admin`) via BetterAuth + JWT
