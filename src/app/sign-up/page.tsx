@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 import { toast } from "sonner";
 import { authClient, syncJwtToken } from "@/lib/auth-client";
 import { Button } from "@/components/ui/button";
@@ -10,7 +9,6 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 
 export default function SignUpPage() {
-  const router = useRouter();
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -41,8 +39,8 @@ export default function SignUpPage() {
 
       await syncJwtToken();
       toast.success("Account created successfully!");
-      router.push(role === "tutor" ? "/dashboard/tutor" : "/dashboard/student");
-      router.refresh();
+      window.location.href =
+        role === "tutor" ? "/dashboard/tutor" : "/dashboard/student";
     } catch (err) {
       toast.error(err instanceof Error ? err.message : "Sign up failed");
     } finally {

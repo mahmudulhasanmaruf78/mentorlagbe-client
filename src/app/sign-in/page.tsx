@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 import { toast } from "sonner";
 import { authClient, syncJwtToken } from "@/lib/auth-client";
 import { Button } from "@/components/ui/button";
@@ -10,7 +9,6 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 
 export default function SignInPage() {
-  const router = useRouter();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
@@ -39,14 +37,13 @@ export default function SignInPage() {
 
       const stored = localStorage.getItem("mentorlagbe_user");
       const role = stored ? JSON.parse(stored).role : "student";
-      router.push(
+      const target =
         role === "admin"
           ? "/dashboard/admin"
           : role === "tutor"
           ? "/dashboard/tutor"
-          : "/dashboard/student"
-      );
-      router.refresh();
+          : "/dashboard/student";
+      window.location.href = target;
     } catch (err) {
       toast.error(err instanceof Error ? err.message : "Sign in failed");
     } finally {
